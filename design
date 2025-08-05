@@ -1,0 +1,13 @@
+module barrel_shifter(
+    input [3:0] data_in,
+    input [1:0] shift_amt,
+    input dir, // 0 for left, 1 for right
+    output reg [3:0] data_out
+);
+    always @(*) begin
+        if (dir == 0)
+            data_out = data_in << shift_amt;
+        else
+            data_out = data_in >> shift_amt;
+    end
+endmodule
